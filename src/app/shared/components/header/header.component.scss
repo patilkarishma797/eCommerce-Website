@@ -1,0 +1,353 @@
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    @media (max-width: 768px) {
+        padding: 0 1.5rem;
+    }
+    @media (max-width: 640px) {
+        padding: 0 1rem;
+    }
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 90px;
+    @media (max-width: 768px) {
+        height: 70px;
+    }
+}
+
+
+/* Logo */
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    &:hover {
+        opacity: 0.85;
+    }
+    .logo-icon {
+        width: 45px;
+        height: 45px;
+        background-color: #B88E2F;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @media (max-width: 640px) {
+            width: 38px;
+            height: 38px;
+        }
+        span {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.75rem;
+            font-family: 'Montserrat', sans-serif;
+            @media (max-width: 640px) {
+                font-size: 1.5rem;
+            }
+        }
+    }
+    .logo-text {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: #000000;
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: -0.5px;
+        @media (max-width: 768px) {
+            font-size: 1.5rem;
+        }
+        @media (max-width: 640px) {
+            font-size: 1.25rem;
+        }
+    }
+}
+
+
+/* Navigation Menu */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    @media (max-width: 768px) {
+        gap: 1rem;
+    }
+    .nav-link {
+        color: #000000;
+        font-weight: 500;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0;
+        font-family: 'Poppins', sans-serif;
+        &:hover {
+            color: #B88E2F;
+        }
+        &.active {
+            color: #B88E2F;
+            font-weight: 600;
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background-color: #B88E2F;
+            }
+        }
+    }
+    .cart-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #000000;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        text-decoration: none;
+        &:hover {
+            color: #B88E2F;
+        }
+        .cart-badge {
+            background-color: #B88E2F;
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+        }
+    }
+    .action-icon {
+        position: relative;
+        padding: 0.5rem;
+        color: #000000;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        &:hover {
+            color: #B88E2F;
+        }
+        svg {
+            width: 24px;
+            height: 24px;
+            stroke-width: 1.5;
+            @media (max-width: 640px) {
+                width: 22px;
+                height: 22px;
+            }
+        }
+    }
+    .cart-button {
+        position: relative;
+        padding: 0.5rem;
+        color: #000000;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        &:hover {
+            color: #B88E2F;
+        }
+        svg {
+            width: 24px;
+            height: 24px;
+            stroke-width: 1.5;
+            @media (max-width: 640px) {
+                width: 22px;
+                height: 22px;
+            }
+        }
+        .cart-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background-color: #B88E2F;
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border: 2px solid #ffffff;
+        }
+    }
+    .logout-button {
+        padding: 0.625rem 1.5rem;
+        color: #000000;
+        font-weight: 500;
+        background: transparent;
+        border: 1px solid #000000;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        font-family: 'Poppins', sans-serif;
+        @media (max-width: 640px) {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        &:hover {
+            background-color: #B88E2F;
+            border-color: #B88E2F;
+            color: #ffffff;
+        }
+    }
+}
+
+.desktop-only {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none;
+    }
+}
+
+
+/* Mobile Menu Toggle */
+
+.mobile-menu-toggle {
+    display: none;
+    padding: 0.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #000000;
+    @media (max-width: 768px) {
+        display: block;
+    }
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+    &:hover {
+        color: #B88E2F;
+    }
+}
+
+
+/* Mobile Navigation */
+
+.mobile-nav {
+    display: none;
+    @media (max-width: 768px) {
+        display: block;
+        background-color: #ffffff;
+        border-top: 1px solid #f0f0f0;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        &.closed {
+            display: none;
+        }
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            .nav-link {
+                color: #000000;
+                font-weight: 500;
+                padding: 1rem;
+                border-radius: 6px;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                font-family: 'Poppins', sans-serif;
+                &:hover {
+                    background-color: #f9f9f9;
+                    color: #B88E2F;
+                }
+                &.active {
+                    background-color: #fef8e6;
+                    color: #B88E2F;
+                    font-weight: 600;
+                }
+            }
+        }
+        .cart-button {
+            position: relative;
+            padding: 0.5rem;
+            color: #000000;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            &:hover {
+                color: #B88E2F;
+            }
+            svg {
+                width: 24px;
+                height: 24px;
+                stroke-width: 1.5;
+                @media (max-width: 640px) {
+                    width: 22px;
+                    height: 22px;
+                }
+            }
+            .cart-badge {
+                position: absolute;
+                top: 2px;
+                right: 2px;
+                background-color: #B88E2F;
+                color: #ffffff;
+                font-size: 0.65rem;
+                font-weight: 700;
+                min-width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 4px;
+                border: 2px solid #ffffff;
+            }
+        }
+        .logout-button {
+            padding: 0.625rem 1.5rem;
+            color: #000000;
+            font-weight: 500;
+            background: transparent;
+            border: 1px solid #000000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            @media (max-width: 640px) {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+            &:hover {
+                background-color: #B88E2F;
+                border-color: #B88E2F;
+                color: #ffffff;
+            }
+        }
+    }
+}

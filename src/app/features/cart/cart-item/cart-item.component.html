@@ -1,0 +1,129 @@
+<!-- <div class="breadcrumb-section">
+    <div class="breadcrumb-container">
+        <a routerLink="/products" class="breadcrumb-link">Home</a>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-current">Cart</span>
+    </div>
+</div> -->
+
+
+<div class="cart-page-wrapper">
+
+    <div *ngIf="cartService.items().length === 0" class="empty-cart">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <h2>Your cart is empty</h2>
+        <p>Add some products to get started!</p>
+        <button (click)="continueShopping()" class="shop-button">
+            Continue Shopping
+        </button>
+    </div>
+
+
+    <div *ngIf="cartService.items().length > 0" class="cart-content">
+        <div class="cart-table-section">
+
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of cartService.items()" class="cart-row">
+                        <td class="product-cell">
+                            <div class="product-info">
+                                <div class="product-image">
+                                    <img [src]="item.product.image" [alt]="item.product.title" />
+                                </div>
+                                <span class="product-name">{{ item.product.title }}</span>
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            Rs. {{ (item.product.price * 15000).toLocaleString() }}
+                        </td>
+                        <td class="quantity-cell">
+                            <div class="mobile-quantity">
+                                <button class="qty-btn" (click)="updateQuantity(item.quantity - 1)" [disabled]="item.quantity === 1">
+    −
+  </button>
+
+                                <span class="qty-value">{{ item.quantity }}</span>
+
+                                <button class="qty-btn" (click)="updateQuantity(item.quantity + 1)">
+    +
+  </button>
+                            </div>
+
+                        </td>
+                        <td class="subtotal-cell">
+                            Rs. {{ ((item.product.price * item.quantity) * 15000).toLocaleString() }}
+                        </td>
+                        <td class="actions-cell">
+                            <button class="delete-button">
+                                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                    <path d="M23.625 7H18.125V5.25C18.125 4.83196 17.9592 4.43097 17.6623 4.13398C17.3653 3.83698 16.9643 3.67105 16.5463 3.67105H11.0463C10.6282 3.67105 10.2273 3.83698 9.93027 4.13398C9.63327 4.43097 9.46734 4.83196 9.46734 5.25V7H3.96734C3.75932 7 3.55993 7.08222 3.41271 7.22944C3.26549 7.37666 3.18327 7.57605 3.18327 7.78407C3.18327 7.99209 3.26549 8.19148 3.41271 8.3387C3.55993 8.48592 3.75932 8.56814 3.96734 8.56814H5.54641V23.625C5.54641 24.0431 5.71234 24.4441 6.00933 24.7411C6.30633 25.0381 6.70732 25.204 7.12536 25.204H20.4671C20.8851 25.204 21.2861 25.0381 21.5831 24.7411C21.8801 24.4441 22.046 24.0431 22.046 23.625V8.56814H23.625C23.833 8.56814 24.0324 8.48592 24.1796 8.3387C24.3268 8.19148 24.409 7.99209 24.409 7.78407C24.409 7.57605 24.3268 7.37666 24.1796 7.22944C24.0324 7.08222 23.833 7 23.625 7ZM11.0463 5.25H16.5463V7H11.0463V5.25ZM20.4671 23.625H7.12536V8.56814H20.4671V23.625ZM12.625 11.375V20.2084C12.625 20.4164 12.5428 20.6158 12.3956 20.763C12.2484 20.9102 12.049 20.9924 11.841 20.9924C11.633 20.9924 11.4336 20.9102 11.2864 20.763C11.1392 20.6158 11.057 20.4164 11.057 20.2084V11.375C11.057 11.167 11.1392 10.9676 11.2864 10.8204C11.4336 10.6732 11.633 10.591 11.841 10.591C12.049 10.591 12.2484 10.6732 12.3956 10.8204C12.5428 10.9676 12.625 11.167 12.625 11.375ZM16.5463 11.375V20.2084C16.5463 20.4164 16.4641 20.6158 16.3169 20.763C16.1697 20.9102 15.9703 20.9924 15.7623 20.9924C15.5542 20.9924 15.3549 20.9102 15.2076 20.763C15.0604 20.6158 14.9782 20.4164 14.9782 20.2084V11.375C14.9782 11.167 15.0604 10.9676 15.2076 10.8204C15.3549 10.6732 15.5542 10.591 15.7623 10.591C15.9703 10.591 16.1697 10.6732 16.3169 10.8204C16.4641 10.9676 16.5463 11.167 16.5463 11.375Z" fill="#B88E2F"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <div class="cart-mobile">
+                <div *ngFor="let item of cartService.items()" class="cart-mobile-item">
+                    <div class="mobile-item-header">
+                        <img [src]="item.product.image" [alt]="item.product.title" class="mobile-image" />
+                        <button class="mobile-delete">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <h3 class="mobile-title">{{ item.product.title }}</h3>
+                    <div class="mobile-details">
+                        <div class="mobile-row">
+                            <span class="mobile-label">Price:</span>
+                            <span class="mobile-value">Rs. {{ (item.product.price * 15000).toLocaleString() }}</span>
+                        </div>
+                        <div class="mobile-row">
+                            <span class="mobile-label">Quantity:</span>
+                            <span class="mobile-value">{{ item.quantity }}</span>
+                        </div>
+                        <div class="mobile-row">
+                            <span class="mobile-label">Subtotal:</span>
+                            <span class="mobile-value mobile-subtotal">Rs. {{ ((item.product.price * item.quantity) * 15000).toLocaleString() }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cart-totals-section">
+            <div class="cart-totals">
+                <h2 class="totals-title">Cart Totals</h2>
+
+                <div class="totals-row">
+                    <span class="totals-label">Subtotal</span>
+                    <span class="totals-value">Rs. {{ (cartService.subtotal() * 15000).toLocaleString() }}</span>
+                </div>
+
+                <div class="totals-row total-row">
+                    <span class="totals-label">Total</span>
+                    <span class="totals-value totals-final">Rs. {{ (cartService.subtotal() * 15000).toLocaleString() }}</span>
+                </div>
+
+                <button class="checkout-button">
+                    Check Out
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

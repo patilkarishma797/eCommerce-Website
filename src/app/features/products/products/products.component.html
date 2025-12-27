@@ -1,0 +1,61 @@
+<!-- Hero Banner Section -->
+<div class="hero-banner">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-label">New Arrival</div>
+        <h1 class="hero-title">Discover Our<br>New Collection</h1>
+        <p class="hero-description">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis.
+        </p>
+        <button class="hero-button">Buy Now</button>
+    </div>
+</div>
+
+<!-- Main Products Section -->
+<div class="products-container">
+    <!-- Section Title -->
+    <div class="section-header">
+        <h2 class="section-title">Browse The Range</h2>
+        <p class="section-subtitle">Explore our collection of premium products tailored just for you. Shop the range now.</p>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <button *ngFor="let category of categories()" (click)="filterByCategory(category)" [class.active]="selectedCategory() === category" class="category-button">
+            {{ category }}
+        </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading()" class="loading-container">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div *ngIf="!loading()" class="products-grid">
+        <app-product-card *ngFor="let product of products()" [product]="product"></app-product-card>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading() && products().length === 0" class="empty-state">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+        </svg>
+        <p>No products found in this category.</p>
+    </div>
+</div>
+
+<!-- Inspiration Section (Optional - as per Figma) -->
+<div class="inspiration-section">
+    <div class="inspiration-content">
+        <div class="inspiration-text">
+            <h2>50+ Beautiful rooms inspiration</h2>
+            <p>Our designer already made a lot of beautiful prototype of rooms that inspire you</p>
+            <button class="explore-button">Explore More</button>
+        </div>
+        <div class="inspiration-images">
+            <!-- Inspiration images grid would go here -->
+        </div>
+    </div>
+</div>

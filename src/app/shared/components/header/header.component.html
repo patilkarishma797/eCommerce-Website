@@ -1,0 +1,82 @@
+<header class="header">
+    <div class="header-container">
+        <div class="header-content">
+            <!-- Logo -->
+            <a routerLink="/products" class="logo-link">
+                <div class="logo-icon">
+                    <span>F</span>
+                </div>
+                <span class="logo-text">Furniro</span>
+            </a>
+
+
+
+            <!-- Right Side Actions -->
+            <div class="header-actions ">
+                <a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" class="nav-link desktop-only">
+                    Home
+                </a>
+                <a routerLink="/products" routerLinkActive="active" class="nav-link desktop-only">
+                    Shop
+                </a>
+                <!-- User Icon (optional) -->
+
+                <button class="action-icon desktop-only" *ngIf="authService.isAuthenticated()" (click)="showUserInfo()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </button>
+
+
+
+
+
+                <!-- Cart Button -->
+                <button *ngIf="authService.isAuthenticated()" routerLink="/cart" class="cart-button desktop-only">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span *ngIf="cartService.count() > 0" class="cart-badge">
+                        {{ cartService.count() }}
+                    </span>
+                </button>
+
+                <!-- Logout Button -->
+                <button *ngIf="authService.isAuthenticated()" (click)="logout()" class="logout-button desktop-only">
+                    Logout
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" *ngIf="authService.isAuthenticated()" (click)="toggleMobileMenu()">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav closed" *ngIf="authService.isAuthenticated()" [class.closed]="!isMobileMenuOpen">
+        <div class="mobile-nav-links">
+            <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">Home</a>
+            <a routerLink="/products" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">Shop</a>
+            <a (click)="showUserInfo();closeMobileMenu()" class="nav-link" style="width: 60px;"> <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg></a>
+            <a class="nav-link" (click)="closeMobileMenu()"> <button routerLink="/cart" class="cart-button ">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span *ngIf="cartService.count() > 0" class="cart-badge">
+                        {{ cartService.count() }}
+                    </span>
+                </button></a>
+            <a class="nav-link">
+                <button (click)="logout()" class="logout-button ">
+                    Logout
+                </button>
+            </a>
+        </div>
+    </nav>
+</header>
